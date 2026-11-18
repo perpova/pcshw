@@ -17,6 +17,7 @@ import {
   MapPin,
   Calendar,
 } from 'lucide-react';
+import { env } from 'process';
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -25,7 +26,13 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { id } = await params;
   const car = await getVehicleById(id);
+  const apiUrl = process.env.WORDPRESS_API_URL
+const endpoint = new URL('https://admin.priyankaracarsale.lk/');
+endpoint.searchParams.set('rest_route', '/rankmath/v1/getHead');
+endpoint.searchParams.set('url', `${apiUrl}/?rest_route=/wc/store/v1/products`);
 
+const response = await fetch(endpoint);
+const result = await response.json();
   if (!car) {
     return {
       title: 'Vehicle Not Found',
