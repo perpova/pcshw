@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { DEALERSHIP } from '@/data/dealership';
 import { Search, Phone, ArrowRight, Star, MapPin } from 'lucide-react';
+import { Car } from 'lucide-react';
 
 export default function HeroSection() {
   return (

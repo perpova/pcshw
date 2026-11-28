@@ -7,16 +7,15 @@ import { Car } from '@/types/car';
 
 interface CarCardProps {
   car: Car;
+  cars:Car[];
 }
 
-
-
-export default function NewHeroSection({car}:CarCardProps) {
+export default function NewHeroSection({car,cars}:CarCardProps) {
 
     const primaryImage = car.images[0] || '/cars/car5/image_1.jpeg';
     const carFeatures = car.features.join(' • ');
   return (
-    <div className="relative bg-[#172325]/90 backdrop-blur-md text-white overflow-hidden py-12 md:py-0 md:min-h-[calc(100vh-116px)] border-b border-[#1F7778] flex flex-col justify-center">
+    <div className="relative bg-[#172325]/90 backdrop-blur-md text-white overflow-hidden py-12 md:py-0 md:min-h-[calc(100vh-110px)] border-b border-[#1F7778] flex flex-col justify-center">
       {/* Background Video & Animated Ambient Layer */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
         {/* Background Loop Video */}
@@ -95,7 +94,7 @@ export default function NewHeroSection({car}:CarCardProps) {
                 <span className="text-[11px] sm:text-xs text-slate-300">Inspected Cars</span>
               </div>
               <div>
-                <span className="block text-xl lg:text-2xl font-extrabold text-[#D6A84F]">7+</span>
+                <span className="block text-xl lg:text-2xl font-extrabold text-[#D6A84F]">{cars.length}+</span>
                 <span className="text-[11px] sm:text-xs text-slate-300">Ready in Stock</span>
               </div>
               <div>
@@ -140,7 +139,7 @@ export default function NewHeroSection({car}:CarCardProps) {
                   {carFeatures || `${car.fuelType} • ${car.engineCc}cc • ${car.transmission}`}
                 </p>
                 <div className="mt-3 flex items-center justify-between">
-                  <span className="text-sm font-extrabold text-[#D6A84F]">Rs. {car.priceDisplay}</span>
+                  <span className="text-sm font-extrabold text-[#D6A84F]">{car.priceDisplay}</span>
                   <Link
                     href={`/cars/${car.id}`}
                     className="text-xs font-bold text-[#172325] bg-[#D6A84F] hover:bg-[#A77A25] hover:text-white px-3.5 py-1.5 rounded-lg transition-colors shadow-sm"
